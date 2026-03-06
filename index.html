@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wizklub Feedback</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#6a11cb,#2575fc);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:35px;
+border-radius:20px;
+width:420px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(0.8);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+h1{
+color:#333;
+margin-bottom:20px;
+}
+
+select,textarea{
+width:100%;
+padding:12px;
+margin-top:12px;
+border-radius:10px;
+border:1px solid #ddd;
+font-size:16px;
+transition:0.3s;
+}
+
+select:focus, textarea:focus{
+outline:none;
+border-color:#6a11cb;
+box-shadow:0 0 5px rgba(106,17,203,0.5);
+}
+
+textarea{
+height:90px;
+resize:none;
+}
+
+.star{
+font-size:35px;
+cursor:pointer;
+color:#ccc;
+transition:0.3s;
+}
+
+.star:hover{
+transform:scale(1.2);
+}
+
+.star.active{
+color:gold;
+}
+
+button{
+background: linear-gradient(45deg,#ff7a18,#ffb347);
+color:white;
+padding:12px 35px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin-top:15px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.success{
+display:none;
+color:green;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌟 Wizklub Feedback</h1>
+
+<select id="grade">
+<option>Grade 1</option>
+<option>Grade 2</option>
+<option>Grade 3</option>
+<option>Grade 4</option>
+<option>Grade 5</option>
+</select>
+
+<br><br>
+
+<div id="stars">
+<span class="star" onclick="rate(1)">★</span>
+<span class="star" onclick="rate(2)">★</span>
+<span class="star" onclick="rate(3)">★</span>
+<span class="star" onclick="rate(4)">★</span>
+<span class="star" onclick="rate(5)">★</span>
+</div>
+
+<textarea id="comment" placeholder="Share your feedback..."></textarea>
+
+<button onclick="submitFeedback()">Submit Feedback</button>
+
+<div class="success" id="successMsg">✅ Feedback submitted successfully!</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+let rating=0;
+
+function rate(n){
+rating=n;
+
+let stars=document.querySelectorAll(".star");
+
+stars.forEach((s,i)=>{
+s.classList.toggle("active",i<n);
+});
+}
+
+function submitFeedback(){
+
+let grade=document.getElementById("grade").value;
+let comment=document.getElementById("comment").value;
+
+fetch("https://script.google.com/macros/s/AKfycbw91Ukten7rYKTRZYeRVEPjtCJ6qM7PzZa9Ik37xW-hQH4SVO-KLY-wszng6w2tLKNA/exec",{
+method:"POST",
+body:new URLSearchParams({
+grade:grade,
+rating:rating,
+comment:comment
+})
+});
+
+confetti({
+particleCount:200,
+spread:120
+});
+
+document.getElementById("successMsg").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("successMsg").style.display="none";
+},3000);
+
+document.getElementById("comment").value="";
+rating=0;
+
+let stars=document.querySelectorAll(".star");
+stars.forEach(s=>s.classList.remove("active"));
+
+}
+
+</script>
+
+</body>
+</html>
